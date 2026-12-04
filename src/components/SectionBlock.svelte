@@ -31,7 +31,7 @@
 		{/if}
 		{#if rest.length > 0}
 			<ul>
-				{#each rest as item (item._id)}
+				{#each rest as item}
 					<li>
 						<h4><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h4>
 						<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} /></div>

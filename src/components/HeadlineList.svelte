@@ -14,7 +14,7 @@
 
 {#if items.length > 0}
 	<ul class="headlines">
-		{#each items as item (item._id)}
+		{#each items as item}
 			<li>
 				{#if showAuthor}
 					<span class="author">{item.dc_creator}</span>

@@ -54,7 +54,7 @@
 				<LeadStory item={plan.lead} related={plan.related} {layout} showKicker={plan.showKicker} kicker={plan.kicker} />
 			</div>
 		{/if}
-		{#each plan.imageStories as item, index (item._id)}
+		{#each plan.imageStories as item, index}
 			<div class="cell t2">
 				<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} highlightTime={index < 4} />
 			</div>

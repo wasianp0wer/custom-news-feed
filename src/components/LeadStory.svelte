@@ -47,7 +47,7 @@
 	{/if}
 	{#if related.length > 0}
 		<ul class="related {layout.relatedStyle}" style="--related-size: {layout.relatedSize}px">
-			{#each related as r (r._id)}
+			{#each related as r}
 				<li><a href={r.link} target={StoryUtil.linkTarget(r.link)}>{@html r.title}</a></li>
 			{/each}
 		</ul>

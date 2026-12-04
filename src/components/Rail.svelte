@@ -15,7 +15,7 @@
 	{#if opinion.length > 0}
 		<section>
 			<div class="label">Opinion</div>
-			{#each opinion as item (item._id)}
+			{#each opinion as item}
 				<div class="item">
 					<span class="author">{item.dc_creator}</span>
 					<h3><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h3>
@@ -27,7 +27,7 @@
 	{#if latest.length > 0}
 		<section>
 			<div class="label">Latest</div>
-			{#each latest as item (item._id)}
+			{#each latest as item}
 				<div class="item">
 					<h3><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h3>
 					<ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={true} breakingMinutes={60} />
