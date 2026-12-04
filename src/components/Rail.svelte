@@ -17,7 +17,7 @@
 			<div class="label">Opinion</div>
 			{#each opinion as item}
 				<div class="item">
-					<span class="author">{item.dc_creator}</span>
+					{#if item.dc_creator}<span class="author">{item.dc_creator}</span>{/if}
 					<h3><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h3>
 				</div>
 			{/each}

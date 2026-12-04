@@ -16,7 +16,7 @@
 	<ul class="headlines">
 		{#each items as item}
 			<li>
-				{#if showAuthor}
+				{#if showAuthor && item.dc_creator}
 					<span class="author">{item.dc_creator}</span>
 				{/if}
 				<h4><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h4>
