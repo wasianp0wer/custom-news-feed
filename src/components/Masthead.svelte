@@ -23,7 +23,8 @@
 		weekday: 'long',
 		month: 'long',
 		day: 'numeric',
-		year: 'numeric'
+		year: 'numeric',
+		timeZone: 'America/New_York'
 	});
 </script>
 
