@@ -5,6 +5,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { fade } from 'svelte/transition';
 	import Loader from '../components/Loader.svelte';
+	import Footer from '../components/Footer.svelte';
 	import { layoutConfig } from '../config/layout-config';
 	import { imageCropVars } from '../util/image-crop';
 
@@ -41,7 +42,7 @@
 		{/if}
 	</main>
 
-	<footer></footer>
+	<Footer />
 </div>
 
 <style>
@@ -60,23 +61,5 @@
 		max-width: var(--page-max);
 		margin: 0 auto;
 		box-sizing: border-box;
-	}
-
-	footer {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		padding: 12px;
-	}
-
-	footer a {
-		font-weight: bold;
-	}
-
-	@media (min-width: 480px) {
-		footer {
-			padding: 12px 0;
-		}
 	}
 </style>
