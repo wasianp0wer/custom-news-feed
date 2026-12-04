@@ -19,6 +19,11 @@
 >
 
 <style>
+	span {
+		font-family: var(--font-ui);
+		font-size: 11px;
+		color: #6f6f6f;
+	}
 	.breaking {
 		color: var(--color-breaking);
 	}

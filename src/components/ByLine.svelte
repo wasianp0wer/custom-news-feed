@@ -19,3 +19,11 @@
 		• <Dateline {publishedAt} breakingMinutes={showBreakingTime ? (breakingMinutes ?? 30) : undefined} />
 	{/if}
 </small>
+
+<style>
+	small {
+		font-family: var(--font-ui);
+		font-size: 11px;
+		color: #6f6f6f;
+	}
+</style>
