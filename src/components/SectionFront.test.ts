@@ -34,7 +34,24 @@ describe('SectionFront', () => {
 
 	it('showAuthor shows author above image-story and list headlines', () => {
 		render(SectionFront, { title: 'Opinions', items: items(30, { dc_creator: 'Jane Writer' }), showAuthor: true });
-		expect(screen.getAllByText('Jane Writer').length).toBeGreaterThanOrEqual(20);
+		const authors = screen.getAllByText('Jane Writer');
+		expect(authors).toHaveLength(21);
+		const heads = screen.getAllByRole('heading').filter((h) => [1, 3, 4].includes(Number(h.tagName[1])));
+		expect(heads).toHaveLength(21);
+		heads.forEach((h, i) => {
+			const a = authors.find((el) => h.parentElement!.contains(el))!;
+			expect(a.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		});
+	});
+
+	it('lead takes leadSpan columns; image stories are in a 2-column block', () => {
+		const { container } = render(SectionFront, { title: 'Local', items: items(10) });
+		const grid = container.querySelector('.grid') as HTMLElement;
+		expect(grid.style.getPropertyValue('--lead-span')).toBe('1');
+		expect(grid.style.getPropertyValue('--cols')).toBe('3');
+		const images = container.querySelector('.images')!;
+		expect(images.querySelectorAll('h3')).toHaveLength(4);
+		expect(container.querySelector('.lead')!.contains(images)).toBe(false);
 	});
 
 	it('aside snippet renders beside the front', () => {

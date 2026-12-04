@@ -28,20 +28,19 @@
 	<h2 class="label">{title}</h2>
 	<div class="wrap" class:withAside={!!aside}>
 		<div class="main">
-			<div class="grid">
+			<div class="grid" style="--cols: {layout.columns}; --lead-span: {layout.leadSpan}">
 				{#if plan.lead}
 					<div class="lead">
-						<LeadStory item={plan.lead} related={[]} {layout} showKicker={false} kicker="" />
+						<LeadStory item={plan.lead} related={[]} {layout} showKicker={false} kicker="" {showAuthor} />
 					</div>
 				{/if}
-				{#each plan.imageStories as item (item._id)}
-					<div class="cell">
-						{#if showAuthor}
-							<span class="author">{item.dc_creator}</span>
-						{/if}
-						<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} />
+				{#if plan.imageStories.length > 0}
+					<div class="images">
+						{#each plan.imageStories as item (item._id)}
+							<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} {showAuthor} />
+						{/each}
 					</div>
-				{/each}
+				{/if}
 			</div>
 			{#if lists.length > 0}
 				<div class="lists">
@@ -91,25 +90,19 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 		gap: var(--gutter);
 	}
 	.lead {
-		grid-column: span 2;
+		grid-column: span var(--lead-span);
 		min-width: 0;
 	}
-	.cell {
+	.images {
+		grid-column: span calc(var(--cols) - var(--lead-span));
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gutter);
 		min-width: 0;
-	}
-	.author {
-		display: block;
-		font-family: var(--font-ui);
-		font-size: 10.5px;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--color-accent);
-		margin-bottom: 3px;
 	}
 	.lists {
 		display: grid;
@@ -130,10 +123,12 @@
 	@media (max-width: 700px) {
 		.wrap.withAside,
 		.grid,
+		.images,
 		.lists {
 			grid-template-columns: 1fr;
 		}
-		.lead {
+		.lead,
+		.images {
 			grid-column: auto;
 		}
 		.aside {

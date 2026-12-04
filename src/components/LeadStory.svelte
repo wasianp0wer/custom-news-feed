@@ -10,9 +10,10 @@
 		layout: DayLayout;
 		showKicker: boolean;
 		kicker: string;
+		showAuthor?: boolean;
 	}
 
-	let { item, related, layout, showKicker, kicker }: Props = $props();
+	let { item, related, layout, showKicker, kicker, showAuthor = false }: Props = $props();
 
 	let thumbnail = $derived(StoryUtil.thumbnail(item));
 	let isHero = $derived(layout.leadStyle === 'hero' && !!thumbnail);
@@ -22,11 +23,14 @@
 	{#if showKicker && kicker}
 		<div class="kicker">{kicker}</div>
 	{/if}
+	{#if showAuthor}
+		<span class="author">{item.dc_creator}</span>
+	{/if}
 	<h1 style="font-size: {layout.leadHeadlineSize}px"><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h1>
 	{#if layout.showDek}
 		<p class="dek">{@html item.description}</p>
 	{/if}
-	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={true} /></div>
+	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={true} showCreator={!showAuthor} /></div>
 {/snippet}
 
 <div class="lead" class:hero={isHero} class:top={!isHero} style="--lead-size: {layout.leadHeadlineSize}px">
@@ -51,6 +55,16 @@
 </div>
 
 <style>
+	.author {
+		display: block;
+		font-family: var(--font-ui);
+		font-size: 10.5px;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		margin-bottom: 3px;
+	}
 	.lead {
 		min-width: 0;
 	}
