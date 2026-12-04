@@ -5,20 +5,19 @@
 
 	interface Props {
 		item: RssItem;
-		imageHeight: number;
 		showDek: boolean;
 		highlightTime?: boolean;
 		showAuthor?: boolean;
 	}
 
-	let { item, imageHeight, showDek, highlightTime = false, showAuthor = false }: Props = $props();
+	let { item, showDek, highlightTime = false, showAuthor = false }: Props = $props();
 
 	let thumbnail = $derived(StoryUtil.thumbnail(item));
 </script>
 
 <article class="tier" class:noimg={!thumbnail}>
 	{#if thumbnail}
-		<img src={thumbnail.url} alt="" style="height: {imageHeight}px" />
+		<img src={thumbnail.url} alt="" />
 	{/if}
 	{#if showAuthor && item.dc_creator}
 		<span class="author">{item.dc_creator}</span>
@@ -47,7 +46,7 @@
 	img {
 		display: block;
 		width: 100%;
-		object-fit: cover;
+		height: auto;
 	}
 	h3 {
 		margin: 8px 0 0;
@@ -88,7 +87,6 @@
 		img {
 			grid-column: 2;
 			grid-row: 1 / span 3;
-			height: 72px !important;
 		}
 		.tier.noimg {
 			grid-template-columns: 1fr;

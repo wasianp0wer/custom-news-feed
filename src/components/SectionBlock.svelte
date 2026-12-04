@@ -7,10 +7,9 @@
 		label: string;
 		href: string;
 		items: RssItem[];
-		imageHeight: number;
 	}
 
-	let { label, href, items, imageHeight }: Props = $props();
+	let { label, href, items }: Props = $props();
 
 	let first = $derived(items[0]);
 	let rest = $derived(items.slice(1));
@@ -23,7 +22,7 @@
 		{#if first}
 			<article class="first">
 				{#if thumbnail}
-					<img src={thumbnail.url} alt="" style="height: {imageHeight + 40}px" />
+					<img src={thumbnail.url} alt="" />
 				{/if}
 				<h3><a href={first.link} target={StoryUtil.linkTarget(first.link)}>{@html first.title}</a></h3>
 				<div class="by"><ByLine creator={first.dc_creator} publishedAt={first.pubDate} /></div>
@@ -75,7 +74,7 @@
 	img {
 		display: block;
 		width: 100%;
-		object-fit: cover;
+		height: auto;
 	}
 	h3 {
 		margin: 8px 0 0;

@@ -36,12 +36,12 @@
 <div class="lead" class:hero={isHero} class:top={!isHero} style="--lead-size: {layout.leadHeadlineSize}px">
 	{#if isHero && thumbnail}
 		<div class="heroimg">
-			<img src={thumbnail.url} alt="" style="height: {layout.leadImageHeight}px" />
+			<img src={thumbnail.url} alt="" />
 			<div class="overlay">{@render text()}</div>
 		</div>
 	{:else}
 		{#if thumbnail}
-			<img class="topimg" src={thumbnail.url} alt="" style="height: {layout.leadImageHeight}px" />
+			<img class="topimg" src={thumbnail.url} alt="" />
 		{/if}
 		<div class="text">{@render text()}</div>
 	{/if}
@@ -71,7 +71,7 @@
 	img {
 		display: block;
 		width: 100%;
-		object-fit: cover;
+		height: auto;
 	}
 	.topimg {
 		margin-bottom: 12px;
@@ -164,13 +164,6 @@
 	@media (max-width: 700px) {
 		h1 {
 			font-size: calc(var(--lead-size) * 0.78) !important;
-		}
-		.heroimg img,
-		.topimg {
-			height: auto !important;
-			max-height: 240px;
-			aspect-ratio: 3 / 2;
-			object-fit: cover;
 		}
 		.related.row {
 			grid-template-columns: 1fr;

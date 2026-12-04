@@ -37,7 +37,7 @@
 				{#if plan.imageStories.length > 0}
 					<div class="images">
 						{#each plan.imageStories as item}
-							<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} {showAuthor} />
+							<TierStory {item} showDek={layout.imageDek} {showAuthor} />
 						{/each}
 					</div>
 				{/if}

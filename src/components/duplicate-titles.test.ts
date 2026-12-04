@@ -33,7 +33,7 @@ describe('items sharing a title (and therefore _id)', () => {
 	});
 
 	it('SectionBlock renders all', () => {
-		render(SectionBlock, { label: 'Local', href: '/local', items: dupes(4), imageHeight: 100 });
+		render(SectionBlock, { label: 'Local', href: '/local', items: dupes(4) });
 		expect(screen.getAllByRole('link', { name: 'Morning Notes' })).toHaveLength(4);
 	});
 

@@ -56,7 +56,7 @@
 		{/if}
 		{#each plan.imageStories as item, index}
 			<div class="cell t2">
-				<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} highlightTime={index < 4} />
+				<TierStory {item} showDek={layout.imageDek} highlightTime={index < 4} />
 			</div>
 		{/each}
 		{#each headlineColumns as items, index (index)}
@@ -69,7 +69,7 @@
 </div>
 
 {#each plan.sections as section (section.key)}
-	<SectionBlock label={section.label} href={section.href} items={section.items} imageHeight={layoutConfig.homeSections.imageHeight} />
+	<SectionBlock label={section.label} href={section.href} items={section.items} />
 {/each}
 
 <svelte:head>

@@ -11,10 +11,10 @@ const img = { url: 'https://example.com/a.jpg', medium: 'image', type: 'image/jp
 
 describe('TierStory noimg class', () => {
 	it('is present only without a thumbnail', () => {
-		const a = render(TierStory, { item: makeItem(), imageHeight: 100, showDek: false });
+		const a = render(TierStory, { item: makeItem(), showDek: false });
 		expect(a.container.querySelector('article')).toHaveClass('noimg');
 		a.unmount();
-		const b = render(TierStory, { item: makeItem({ media_content: [img] }), imageHeight: 100, showDek: false });
+		const b = render(TierStory, { item: makeItem({ media_content: [img] }), showDek: false });
 		expect(b.container.querySelector('article')).not.toHaveClass('noimg');
 	});
 });
@@ -22,7 +22,7 @@ describe('TierStory noimg class', () => {
 describe('deks hold feed HTML', () => {
 	const desc = '<p>First para</p><p>Second</p>';
 	it('TierStory dek is not a <p> and keeps inner paragraphs', () => {
-		const { container } = render(TierStory, { item: makeItem({ description: desc }), imageHeight: 100, showDek: true });
+		const { container } = render(TierStory, { item: makeItem({ description: desc }), showDek: true });
 		const dek = container.querySelector('.dek')!;
 		expect(dek.tagName).not.toBe('P');
 		expect(dek.querySelectorAll('p')).toHaveLength(2);
@@ -48,7 +48,7 @@ describe('no empty author span', () => {
 		const a = render(LeadStory, { item: makeItem({ dc_creator: '' }), related: [], layout: layoutConfig.days.big, showKicker: false, kicker: '', showAuthor: true });
 		expect(a.container.querySelector('.author')).toBeNull();
 		a.unmount();
-		const b = render(TierStory, { item: makeItem({ dc_creator: '' }), imageHeight: 1, showDek: false, showAuthor: true });
+		const b = render(TierStory, { item: makeItem({ dc_creator: '' }), showDek: false, showAuthor: true });
 		expect(b.container.querySelector('.author')).toBeNull();
 	});
 	it('still renders when author present', () => {

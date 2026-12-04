@@ -37,7 +37,7 @@ describe('LeadStory', () => {
 		expect(container.firstElementChild).toHaveClass('hero');
 		const i = container.querySelector('img')!;
 		expect(i.getAttribute('src')).toBe(img.url);
-		expect(i.style.height).toBe('420px');
+		expect(i.style.height).toBe(''); // uncropped: natural aspect ratio
 	});
 
 	it('hero without image falls back to top', () => {
@@ -79,17 +79,17 @@ describe('LeadStory', () => {
 describe('TierStory', () => {
 	it('with image', () => {
 		const item = makeItem({ title: 'Tier title', description: 'Tier dek', media_content: [img] });
-		const { container, unmount } = render(TierStory, { item, imageHeight: 130, showDek: true });
-		expect(container.querySelector('img')!.style.height).toBe('130px');
+		const { container, unmount } = render(TierStory, { item, showDek: true });
+		expect(container.querySelector('img')!.style.height).toBe('');
 		expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Tier title');
 		expect(screen.getByText('Tier dek')).toBeInTheDocument();
 		unmount();
-		render(TierStory, { item, imageHeight: 130, showDek: false });
+		render(TierStory, { item, showDek: false });
 		expect(screen.queryByText('Tier dek')).toBeNull();
 	});
 
 	it('without image', () => {
-		const { container } = render(TierStory, { item: makeItem(), imageHeight: 130, showDek: true });
+		const { container } = render(TierStory, { item: makeItem(), showDek: true });
 		expect(container.querySelector('img')).toBeNull();
 	});
 });
@@ -136,10 +136,10 @@ describe('Rail', () => {
 describe('SectionBlock', () => {
 	it('label link, hero image, list', () => {
 		const items = [makeItem({ title: 'First', media_content: [img] }), makeItem({ title: 'Second' }), makeItem({ title: 'Third' })];
-		const { container } = render(SectionBlock, { label: 'Culture', href: '/culture', items, imageHeight: 150 });
+		const { container } = render(SectionBlock, { label: 'Culture', href: '/culture', items });
 		const link = screen.getByRole('link', { name: 'Culture' });
 		expect(link).toHaveAttribute('href', '/culture');
-		expect(container.querySelector('img')!.style.height).toBe('190px');
+		expect(container.querySelector('img')!.style.height).toBe('');
 		expect(container.querySelector('ul')!.querySelectorAll('li')).toHaveLength(2);
 	});
 });
