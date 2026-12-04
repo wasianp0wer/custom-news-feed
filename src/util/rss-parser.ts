@@ -171,6 +171,14 @@ export class RssParser {
 				item.source = RssSource.FFX_NOW;
 			}
 			item.categories.push('Local News');
+			// These feeds have no media field; the featured photo is the first <img> in the description.
+			const leadingImage = item.description.match(/^\s*<img\b[^>]*>/);
+			const imageSrc = leadingImage?.[0].match(/\bsrc="([^"]+)"/)?.[1];
+			if (leadingImage && imageSrc) {
+				const width = Number(leadingImage[0].match(/\bwidth="(\d+)"/)?.[1] ?? 0);
+				item.media_content = [{ url: imageSrc, width, media_credit: '' }];
+				item.description = item.description.slice(leadingImage[0].length);
+			}
 			const regex = /\.[^\.(\/\>)]*\[&#8230;\]/;
 			const newDescription = item.description.replace(regex, '.');
 			if (newDescription.length !== 0) {
