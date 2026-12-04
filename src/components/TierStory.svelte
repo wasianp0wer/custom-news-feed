@@ -8,9 +8,10 @@
 		imageHeight: number;
 		showDek: boolean;
 		highlightTime?: boolean;
+		showAuthor?: boolean;
 	}
 
-	let { item, imageHeight, showDek, highlightTime = false }: Props = $props();
+	let { item, imageHeight, showDek, highlightTime = false, showAuthor = false }: Props = $props();
 
 	let thumbnail = $derived(StoryUtil.thumbnail(item));
 </script>
@@ -19,14 +20,27 @@
 	{#if thumbnail}
 		<img src={thumbnail.url} alt="" style="height: {imageHeight}px" />
 	{/if}
+	{#if showAuthor}
+		<span class="author">{item.dc_creator}</span>
+	{/if}
 	<h3><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h3>
 	{#if showDek}
 		<p class="dek">{@html item.description}</p>
 	{/if}
-	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={highlightTime} /></div>
+	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={highlightTime} showCreator={!showAuthor} /></div>
 </article>
 
 <style>
+	.author {
+		display: block;
+		font-family: var(--font-ui);
+		font-size: 10.5px;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		margin-bottom: 3px;
+	}
 	.tier {
 		min-width: 0;
 	}

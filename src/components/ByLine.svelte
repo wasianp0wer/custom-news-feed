@@ -7,16 +7,19 @@
 		publishedAt?: Date;
 		showBreakingTime?: boolean;
 		breakingMinutes?: number;
+		showCreator?: boolean;
 	}
 
-	let { creator, publishedAt, showBreakingTime = false, breakingMinutes }: Props = $props();
+	let { creator, publishedAt, showBreakingTime = false, breakingMinutes, showCreator = true }: Props = $props();
 </script>
 
 <small>
-	{StoryUtil.byLinePrefix(creator)}
-	{creator}
+	{#if showCreator}
+		{StoryUtil.byLinePrefix(creator)}
+		{creator}
+	{/if}
 	{#if publishedAt}
-		• <Dateline {publishedAt} breakingMinutes={showBreakingTime ? (breakingMinutes ?? 30) : undefined} />
+		{#if showCreator}•{/if} <Dateline {publishedAt} breakingMinutes={showBreakingTime ? (breakingMinutes ?? 30) : undefined} />
 	{/if}
 </small>
 
