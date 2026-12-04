@@ -23,12 +23,12 @@
 	{#if showKicker && kicker}
 		<div class="kicker">{kicker}</div>
 	{/if}
-	{#if showAuthor}
+	{#if showAuthor && item.dc_creator}
 		<span class="author">{item.dc_creator}</span>
 	{/if}
 	<h1 style="font-size: {layout.leadHeadlineSize}px"><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h1>
 	{#if layout.showDek}
-		<p class="dek">{@html item.description}</p>
+		<div class="dek">{@html item.description}</div>
 	{/if}
 	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={true} showCreator={!showAuthor} /></div>
 {/snippet}
@@ -125,6 +125,9 @@
 		font-size: var(--size-dek);
 		line-height: 1.4;
 	}
+	.dek :global(img) {
+		display: none;
+	}
 	.by {
 		margin-top: 8px;
 	}
@@ -161,6 +164,13 @@
 	@media (max-width: 700px) {
 		h1 {
 			font-size: calc(var(--lead-size) * 0.78) !important;
+		}
+		.heroimg img,
+		.topimg {
+			height: auto !important;
+			max-height: 240px;
+			aspect-ratio: 3 / 2;
+			object-fit: cover;
 		}
 		.related.row {
 			grid-template-columns: 1fr;

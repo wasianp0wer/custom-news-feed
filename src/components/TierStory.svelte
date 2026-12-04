@@ -20,12 +20,12 @@
 	{#if thumbnail}
 		<img src={thumbnail.url} alt="" style="height: {imageHeight}px" />
 	{/if}
-	{#if showAuthor}
+	{#if showAuthor && item.dc_creator}
 		<span class="author">{item.dc_creator}</span>
 	{/if}
 	<h3><a href={item.link} target={StoryUtil.linkTarget(item.link)}>{@html item.title}</a></h3>
 	{#if showDek}
-		<p class="dek">{@html item.description}</p>
+		<div class="dek">{@html item.description}</div>
 	{/if}
 	<div class="by"><ByLine creator={item.dc_creator} publishedAt={item.pubDate} showBreakingTime={highlightTime} showCreator={!showAuthor} /></div>
 </article>
@@ -72,6 +72,9 @@
 		font-size: var(--size-dek);
 		line-height: 1.4;
 	}
+	.dek :global(img) {
+		display: none;
+	}
 	.by {
 		margin-top: 6px;
 	}
@@ -86,6 +89,9 @@
 			grid-column: 2;
 			grid-row: 1 / span 3;
 			height: 72px !important;
+		}
+		.tier.noimg {
+			grid-template-columns: 1fr;
 		}
 		h3 {
 			margin-top: 0;
