@@ -1,6 +1,14 @@
-import type { RssItem, RssPage } from './rss-parser';
+import type { MediaContent, RssItem, RssPage } from './rss-parser';
 
 export class StoryUtil {
+	static linkTarget(link: string): '_blank' | undefined {
+		return link.startsWith('/') ? undefined : '_blank';
+	}
+
+	static thumbnail(item: RssItem): MediaContent | undefined {
+		return item.media_content?.[0];
+	}
+
 	static byLinePrefix(byline: string | string[]) {
 		if (Array.isArray(byline)) {
 			byline = byline.join(', ');
