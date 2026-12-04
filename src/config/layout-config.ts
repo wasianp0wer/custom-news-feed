@@ -57,16 +57,5 @@ export const layoutConfig: LayoutConfig = {
 	rail: { opinionCount: 7, latestCount: 5 },
 	homeSections: { count: 7, imageHeight: 150 },
 	sectionFront: { imageStories: 4, headlineStories: 16 },
-	investigationRows: 1,
-
-	// Deprecated: still read by the old homepage until Task 6 removes it.
-	newStoryRows: 3,
-	localStoryRows: 2,
-	opinionCount: 5,
-	expandedOpinionCount: 11,
-	latestCount: 5,
-	expandedLatestCount: 12,
-	styleRows: 1,
-	cultureRows: 2,
-	sportsRows: 2
+	investigationRows: 1
 };

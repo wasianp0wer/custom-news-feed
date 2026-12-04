@@ -24,23 +24,4 @@ export interface LayoutConfig {
 	homeSections: { count: number; imageHeight: number };
 	sectionFront: { imageStories: number; headlineStories: number };
 	investigationRows: number;
-
-	/** @deprecated used only by the old homepage; removed in Task 6 */
-	newStoryRows: number;
-	/** @deprecated */
-	localStoryRows: number;
-	/** @deprecated */
-	opinionCount: number;
-	/** @deprecated */
-	expandedOpinionCount: number;
-	/** @deprecated */
-	latestCount: number;
-	/** @deprecated */
-	expandedLatestCount: number;
-	/** @deprecated */
-	styleRows: number;
-	/** @deprecated */
-	cultureRows: number;
-	/** @deprecated */
-	sportsRows: number;
 }
