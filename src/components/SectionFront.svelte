@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { maxHeightCss } from '../util/image-crop';
 	import type { Snippet } from 'svelte';
 	import { layoutConfig } from '../config/layout-config';
 	import { chunk, planSectionFront } from '../util/front-page';
@@ -30,7 +31,7 @@
 		<div class="main">
 			<div class="grid" style="--cols: {layout.columns}; --lead-span: {layout.leadSpan}">
 				{#if plan.lead}
-					<div class="lead">
+					<div class="lead" style="--img-max-lead: {maxHeightCss(layoutConfig.images.sectionLeadMaxHeight)}">
 						<LeadStory item={plan.lead} related={[]} {layout} showKicker={false} kicker="" {showAuthor} />
 					</div>
 				{/if}

@@ -52,6 +52,7 @@ describe('SectionFront', () => {
 		const images = container.querySelector('.images')!;
 		expect(images.querySelectorAll('h3')).toHaveLength(4);
 		expect(container.querySelector('.lead')!.contains(images)).toBe(false);
+		expect((container.querySelector('.lead') as HTMLElement).style.getPropertyValue('--img-max-lead')).toBe('none');
 	});
 
 	it('aside snippet renders beside the front', () => {

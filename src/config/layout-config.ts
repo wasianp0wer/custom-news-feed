@@ -7,6 +7,7 @@ export const layoutConfig: LayoutConfig = {
 			leadSpan: 3,
 			leadStyle: 'hero',
 			leadHeadlineSize: 44,
+			leadImageMaxHeight: 600,
 			showDek: true,
 			kicker: 'box',
 			relatedStyle: 'row',
@@ -22,6 +23,7 @@ export const layoutConfig: LayoutConfig = {
 			leadSpan: 2,
 			leadStyle: 'top',
 			leadHeadlineSize: 34,
+			leadImageMaxHeight: 420,
 			showDek: true,
 			kicker: 'box',
 			relatedStyle: 'bar',
@@ -37,6 +39,7 @@ export const layoutConfig: LayoutConfig = {
 			leadSpan: 1,
 			leadStyle: 'top',
 			leadHeadlineSize: 26,
+			leadImageMaxHeight: null,
 			showDek: true,
 			kicker: 'off',
 			relatedStyle: 'bar',
@@ -51,5 +54,6 @@ export const layoutConfig: LayoutConfig = {
 	rail: { opinionCount: 7, latestCount: 5 },
 	homeSections: { count: 7 },
 	sectionFront: { imageStories: 4, headlineStories: 16 },
+	images: { tierMaxHeight: 310, sectionMaxHeight: 400, sectionLeadMaxHeight: null, focus: '30%' },
 	investigationRows: 1
 };

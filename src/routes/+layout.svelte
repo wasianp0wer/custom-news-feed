@@ -5,6 +5,8 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { fade } from 'svelte/transition';
 	import Loader from '../components/Loader.svelte';
+	import { layoutConfig } from '../config/layout-config';
+	import { imageCropVars } from '../util/image-crop';
 
 	let { children } = $props();
 
@@ -29,7 +31,7 @@
 	});
 </script>
 
-<div class="app">
+<div class="app" style={imageCropVars(layoutConfig.images)}>
 	<Masthead />
 	<main>
 		{#if showLoading}

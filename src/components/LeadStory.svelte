@@ -72,6 +72,9 @@
 		display: block;
 		width: 100%;
 		height: auto;
+		max-height: var(--img-max-lead, none);
+		object-fit: cover;
+		object-position: var(--img-focus, center);
 	}
 	.topimg {
 		margin-bottom: 12px;

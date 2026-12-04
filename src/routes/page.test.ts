@@ -37,6 +37,7 @@ describe('homepage layout', () => {
 		const main = container.querySelector('.main') as HTMLElement;
 		expect(main.getAttribute('style')).toContain('--cols: 3');
 		expect((container.querySelector('.lead-cell') as HTMLElement).style.gridColumn).toBe('span 3');
+		expect((container.querySelector('.lead-cell') as HTMLElement).style.getPropertyValue('--img-max-lead')).toBe('600px');
 		expect(main.querySelectorAll('article.tier h3')).toHaveLength(3);
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Lead');
 	});
@@ -51,6 +52,7 @@ describe('homepage layout', () => {
 	it('slow day lead spans 1 column and 5 image stories', () => {
 		const { container } = render(Page, { data: pageData({ newsItems: news(0) }) });
 		expect((container.querySelector('.lead-cell') as HTMLElement).style.gridColumn).toBe('span 1');
+		expect((container.querySelector('.lead-cell') as HTMLElement).style.getPropertyValue('--img-max-lead')).toBe('none');
 		expect(container.querySelectorAll('.main article.tier')).toHaveLength(5);
 	});
 

@@ -47,6 +47,9 @@
 		display: block;
 		width: 100%;
 		height: auto;
+		max-height: var(--img-max-tier, none);
+		object-fit: cover;
+		object-position: var(--img-focus, center);
 	}
 	h3 {
 		margin: 8px 0 0;

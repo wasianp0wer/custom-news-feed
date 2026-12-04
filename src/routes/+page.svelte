@@ -10,6 +10,7 @@
 	import TierStory from '../components/TierStory.svelte';
 	import { layoutConfig } from '../config/layout-config';
 	import { chunk, planFrontPage } from '../util/front-page';
+	import { maxHeightCss } from '../util/image-crop';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -50,7 +51,7 @@
 <div class="layout">
 	<div class="main" class:rules={layout.columnRules} style="--cols: {layout.columns}">
 		{#if plan.lead}
-			<div class="lead-cell" style="grid-column: span {layout.leadSpan}">
+			<div class="lead-cell" style="grid-column: span {layout.leadSpan}; --img-max-lead: {maxHeightCss(layout.leadImageMaxHeight)}">
 				<LeadStory item={plan.lead} related={plan.related} {layout} showKicker={plan.showKicker} kicker={plan.kicker} />
 			</div>
 		{/if}
