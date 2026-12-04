@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import Story from '../components/Story.svelte';
-	import StoryColumn from '../components/StoryColumn.svelte';
-	import TopStory from '../components/TopStory.svelte';
+	import { invalidateAll } from '$app/navigation';
+	import BreakingBanner from '../components/BreakingBanner.svelte';
+	import HeadlineList from '../components/HeadlineList.svelte';
+	import InTheNews from '../components/InTheNews.svelte';
+	import LeadStory from '../components/LeadStory.svelte';
+	import Rail from '../components/Rail.svelte';
+	import SectionBlock from '../components/SectionBlock.svelte';
+	import TierStory from '../components/TierStory.svelte';
 	import { layoutConfig } from '../config/layout-config';
-	import type { LayoutConfig } from '../util/config';
-	import type { ActionData, PageData } from './$types';
-	import { get } from 'svelte/store';
-	import type { RssItem, RssPage } from '../util/rss-parser';
-	import { StoryUtil } from '../util/story.util';
-	import { invalidate, invalidateAll } from '$app/navigation';
-	import { BasicCategories } from '../common/basic-cats';
+	import { chunk, planFrontPage } from '../util/front-page';
+	import type { PageData } from './$types';
 
 	interface Props {
 		data: PageData;
@@ -18,24 +18,13 @@
 
 	let { data }: Props = $props();
 
-	let topStory = $derived.by(() => data.newsItems[0] ?? ({} as RssItem));
+	const plan = $derived(planFrontPage(data));
+	const layout = $derived(plan.layout);
+	const headlineColumns = $derived(chunk(plan.headlineStories, layout.headlinesPerColumn));
 
-	let isOnMobile = $state(false);
-
-	let bannerText: string | undefined = $derived.by(() => {
-		if (!data.breakingNewsItem) {
-			return undefined;
-		}
-		return `BREAKING: <a style="color: white; font-weight: normal;" href="${data.breakingNewsItem.link}">${data.breakingNewsItem.title}</a>`;
-	});
-
-	let interval: number;
+	let interval: ReturnType<typeof setInterval> | undefined;
 
 	onMount(() => {
-		isOnMobile = window.innerWidth < 768;
-		window.addEventListener('resize', () => {
-			isOnMobile = window.innerWidth < 768;
-		});
 		interval = setInterval(
 			() => {
 				if (!document.hidden) {
@@ -47,180 +36,41 @@
 	});
 
 	onDestroy(() => {
-		clearInterval(interval);
+		if (interval) clearInterval(interval);
 	});
-
-	let topCategory: string = $derived.by(() => {
-		if (!topStory) {
-			return '';
-		}
-		return topStory.categories[0];
-	});
-
-	let topThreeItemsAssociatedWithTopStory = $derived.by(() => {
-		return data.newsItems.slice(0, 20).filter((item) => item.categories.includes(topCategory)).slice(1, 4);
-	});
-
-	let topStorySize = $derived.by(() => {
-		var score = 0;
-		if (topThreeItemsAssociatedWithTopStory.length === 3) {
-			score = 3;
-		} else if (topThreeItemsAssociatedWithTopStory.length === 0) {
-			score = 1;
-		} else {
-			score = 2;
-		}
-		if (BasicCategories.includes(topCategory)) {
-			score = Math.max(score, 2);
-		}
-		return score;
-	});
-
-	let expandOpinion = $state(false);
-
-	let investigationItems = $derived.by(() => data.investigativeItems.slice(0, layoutConfig.investigationRows * 3));
-
-	let displayItems = $derived.by(() =>
-		StoryUtil.sortMultipleSources(
-			12,
-			{ items: data.newsItems.slice(1).filter((item) => !item.categories.includes(topCategory)) } as RssPage,
-			{ items: investigationItems } as RssPage
-		).items.slice(0, layoutConfig.newStoryRows * 3 - 2 - (expandOpinion ? 1 : 0) + (3 - topStorySize))
-	);
-
-	let latestItems = $derived.by(() =>
-		[
-			...data.newsItems,
-			...data.investigativeItems,
-			...data.opinionItems,
-			...data.localItems,
-			...data.styleItems,
-			...data.sportsItems,
-			...data.popCultureItems
-		]
-			.slice(1)
-			.filter((item) => !displayItems.includes(item))
-			.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
-			.slice(0, layoutConfig.latestCount)
-	);
-
-	let opinionCount = $derived.by(() => (expandOpinion ? layoutConfig.expandedOpinionCount : layoutConfig.opinionCount));
-
-	let opinionItems = $derived.by(() => data.opinionItems.slice(0, opinionCount));
-	let localItems = $derived.by(() => data.localItems.slice(0, layoutConfig.localStoryRows * 3));
-	let styleItems = $derived.by(() => data.styleItems.slice(0, layoutConfig.styleRows * 3));
-	let sportsItems = $derived.by(() => data.sportsItems.slice(0, layoutConfig.sportsRows * 3));
-	let cultureItems = $derived.by(() => data.popCultureItems.slice(0, layoutConfig.cultureRows * 3));
-	let itnItems = $derived.by(() => data.itnItems);
-
-	function onOpinionExpand(expanded: boolean) {
-		expandOpinion = expanded;
-	}
 </script>
 
-<div>
-	{#if !isOnMobile}
-		{#if bannerText}
-			<div class="banner">{@html bannerText}</div>
-		{/if}
-		{#if itnItems.length > 0}
-			<div class="itn-banner">
-				<div class="itn-container">
-					<h2 class="itn-title">IN THE NEWS:</h2>
-					{#each itnItems as item}
-						<a href={item.link} class="itn-item">
-							{item.title}
-							<span class="itn-tooltip">{item.description}</span>
-						</a>
-					{/each}
-				</div>
+{#if data.breakingNewsItem}
+	<BreakingBanner item={data.breakingNewsItem} />
+{/if}
+{#if data.itnItems.length > 0}
+	<div class="itn-wrap"><InTheNews items={data.itnItems} /></div>
+{/if}
+
+<div class="layout">
+	<div class="main" class:rules={layout.columnRules} style="--cols: {layout.columns}">
+		{#if plan.lead}
+			<div class="lead-cell" style="grid-column: span {layout.leadSpan}">
+				<LeadStory item={plan.lead} related={plan.related} {layout} showKicker={plan.showKicker} kicker={plan.kicker} />
 			</div>
 		{/if}
-		<div class="non-mobile-body" style="margin-top: {bannerText ? '42' : '0'}px;">
-			<div class="stories">
-				<TopStory item={topStory} nextThree={topThreeItemsAssociatedWithTopStory} {topStorySize} />
-				<StoryColumn items={opinionItems} align="right" title="Opinions" gridRow={1} link="/opinions" onExpand={onOpinionExpand} />
-				<StoryColumn items={latestItems} align="left" title="Latest" gridRow={2} includeExpand={false} />
-				{#each displayItems as item, index}
-					<Story {item} highlightTimeIfBreaking={index < 4} />
-				{/each}
+		{#each plan.imageStories as item, index (item._id)}
+			<div class="cell t2">
+				<TierStory {item} imageHeight={layout.imageHeight} showDek={layout.imageDek} highlightTime={index < 4} />
 			</div>
-			<!-- <h1 class="section-divider"><a href="/investigations">Top Investigations</a> ➤</h1>
-		<div class="stories">
-			{#each investigationItems as item, index}
-				<Story {item} highlightTimeIfBreaking={true} />
-			{/each}
-		</div> -->
-			<h1 class="section-divider"><a href="/local">Local</a> ➤</h1>
-			<div class="stories">
-				{#each localItems as item, index}
-					<Story {item} highlightTimeIfBreaking={index < 3} />
-				{/each}
+		{/each}
+		{#each headlineColumns as items, index (index)}
+			<div class="cell compact">
+				<HeadlineList {items} />
 			</div>
-			<h1 class="section-divider"><a href="/style">Style</a> ➤</h1>
-			<div class="stories">
-				{#each styleItems as item, index}
-					<Story {item} />
-				{/each}
-			</div>
-			<h1 class="section-divider"><a href="/sports">Sports</a> ➤</h1>
-			<div class="stories">
-				<!-- TODO: This can easily get clogged up by a big sports event, but it doesn't have categories. Chat GPT? -->
-				{#each sportsItems as item, index}
-					<Story {item} highlightTimeIfBreaking={index < 3} />
-				{/each}
-			</div>
-			<h1 class="section-divider"><a href="/entertainment">Culture</a> ➤</h1>
-			<div class="stories">
-				{#each cultureItems as item, index}
-					<Story {item} highlightTimeIfBreaking={index < 3} />
-				{/each}
-			</div>
-		</div>
-	{:else}
-		<div class="stories-mobile">
-			<TopStory item={topStory} nextThree={topThreeItemsAssociatedWithTopStory} topStorySize={1} />
-			{#each displayItems.slice(0, 3) as item, index}
-				<Story {item} isLastMobile={index === 2} highlightTimeIfBreaking={index < 4} />
-			{/each}
-		</div>
-		<!-- <h1 class="section-divider"><a href="/investigations">Top Investigations</a> ➤</h1>
-		<div class="stories-mobile">
-			<TopStory item={investigationItems[0]} nextThree={[]} topStorySize={1} />
-			{#each investigationItems.slice(1, 3) as item, index}
-				<Story {item} isLastMobile={index === 1} highlightTimeIfBreaking={true} />
-			{/each}
-		</div> -->
-		<h1 class="section-divider"><a href="/local">Local</a> ➤</h1>
-		<div class="stories-mobile">
-			<TopStory item={localItems[0]} nextThree={[]} topStorySize={1} />
-			{#each localItems.slice(1, 4) as item, index}
-				<Story {item} isLastMobile={index === 2} highlightTimeIfBreaking={true} />
-			{/each}
-		</div>
-		<h1 class="section-divider"><a href="/style">Style</a> ➤</h1>
-		<div class="stories-mobile">
-			<TopStory item={styleItems[0]} nextThree={[]} topStorySize={1} />
-			{#each styleItems.slice(1, 3) as item, index}
-				<Story {item} isLastMobile={index === 1} highlightTimeIfBreaking={true} />
-			{/each}
-		</div>
-		<h1 class="section-divider"><a href="/sports">Sports</a> ➤</h1>
-		<div class="stories-mobile">
-			<TopStory item={sportsItems[0]} nextThree={[]} topStorySize={1} />
-			{#each sportsItems.slice(1, 3) as item, index}
-				<Story {item} isLastMobile={index === 1} highlightTimeIfBreaking={true} />
-			{/each}
-		</div>
-		<h1 class="section-divider"><a href="/entertainment">Culture</a> ➤</h1>
-		<div class="stories-mobile">
-			<TopStory item={cultureItems[0]} nextThree={[]} topStorySize={1} />
-			{#each cultureItems.slice(1, 3) as item, index}
-				<Story {item} isLastMobile={index === 1} highlightTimeIfBreaking={true} />
-			{/each}
-		</div>
-	{/if}
+		{/each}
+	</div>
+	<Rail opinion={plan.opinion} latest={plan.latest} />
 </div>
+
+{#each plan.sections as section (section.key)}
+	<SectionBlock label={section.label} href={section.href} items={section.items} imageHeight={layoutConfig.homeSections.imageHeight} />
+{/each}
 
 <svelte:head>
 	<title>Home - 2602 News</title>
@@ -228,91 +78,42 @@
 </svelte:head>
 
 <style>
-	.banner {
-		background-color: red;
-		color: white;
-		text-align: center;
-		padding: 10px;
-		position: absolute;
-		top: 64px;
-		left: 0;
-		width: 100%;
-		z-index: 0;
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 240px;
+		gap: 0 var(--gutter);
+		margin-top: 16px;
 	}
-	/* Adjust the top margin of the main content to avoid overlap with the banner */
-	h1 a {
-		color: var(--color-theme-1);
-		font-weight: normal;
+	.main {
+		display: grid;
+		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+		gap: var(--gutter);
+		grid-auto-flow: dense;
+		align-content: start;
+		min-width: 0;
 	}
-	.itn-banner {
-		padding: 8px 20px;
-		margin-bottom: 15px;
-		text-align: center;
-		position: relative;
-		z-index: 10;
+	.lead-cell,
+	.cell {
+		min-width: 0;
 	}
-	.itn-container {
-		display: flex;
-		align-items: center;
-		gap: 20px;
-		flex-wrap: wrap;
-		justify-content: center;
+	.rules .cell.t2,
+	.rules .cell.compact {
+		border-top: 1px solid var(--color-rule);
+		padding-top: 12px;
 	}
-	.itn-title {
-		font-size: 14px;
-		font-weight: bold;
-		color: #666;
-		margin: 0;
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
-		flex-shrink: 0;
-	}
-	.itn-item {
-		text-decoration: none;
-		color: var(--color-theme-1);
-		font-size: 14px;
-		font-weight: normal;
-		transition: opacity 0.2s;
-		position: relative;
-		display: inline-block;
-	}
-	.itn-item:hover {
-		opacity: 1;
-	}
-	.itn-tooltip {
-		visibility: hidden;
-		width: 250px;
-		background-color: #333;
-		color: white;
-		text-align: left;
-		padding: 8px;
-		border-radius: 4px;
-		position: absolute;
-		z-index: 10000;
-		top: 125%;
-		left: 50%;
-		margin-left: -125px;
-		opacity: 0;
-		transition: opacity 0.3s;
-		font-weight: normal;
-		font-size: 12px;
-		line-height: 1.4;
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-		pointer-events: none;
-		white-space: normal;
-	}
-	.itn-tooltip::after {
-		content: '';
-		position: absolute;
-		bottom: 100%;
-		left: 50%;
-		margin-left: -5px;
-		border-width: 5px;
-		border-style: solid;
-		border-color: transparent transparent #333 transparent;
-	}
-	.itn-item:hover .itn-tooltip {
-		visibility: visible;
-		opacity: 1;
+
+	@media (max-width: 700px) {
+		.itn-wrap {
+			display: none;
+		}
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		.main {
+			grid-template-columns: 1fr;
+		}
+		.main > :global(*) {
+			grid-column: 1 / -1 !important;
+		}
 	}
 </style>
