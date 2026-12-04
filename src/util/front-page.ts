@@ -44,6 +44,7 @@ export interface SectionFrontPlan {
 const DAY_BY_SIZE: Record<number, DayType> = { 3: 'big', 2: 'normal', 1: 'slow' };
 
 export function chunk<T>(items: T[], size: number): T[][] {
+	if (size <= 0) return items.length > 0 ? [items] : [];
 	const out: T[][] = [];
 	for (let i = 0; i < items.length; i += size) {
 		out.push(items.slice(i, i + size));

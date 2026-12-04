@@ -234,3 +234,11 @@ describe('chunk', () => {
 		expect(chunk([], 3)).toEqual([]);
 	});
 });
+
+describe('chunk with non-positive size', () => {
+	it('does not loop forever', () => {
+		expect(chunk([1, 2, 3], 0)).toEqual([[1, 2, 3]]);
+		expect(chunk([1, 2], -1)).toEqual([[1, 2]]);
+		expect(chunk([], 0)).toEqual([]);
+	});
+});
