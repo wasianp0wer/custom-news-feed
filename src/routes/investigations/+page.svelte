@@ -1,20 +1,12 @@
 <script lang="ts">
-	import Story from '../../components/Story.svelte';
-	import type { ActionData, PageData } from './$types';
+	import SectionFront from '../../components/SectionFront.svelte';
+	import type { PageData } from './$types';
 
 	interface Props {
 		data: PageData;
 	}
 
 	let { data }: Props = $props();
-
-	let investigativeItems = $derived.by(() => data.investigativeItems);
 </script>
 
-<h1>Investigations</h1>
-
-<div class="stories">
-	{#each investigativeItems as item}
-		<Story {item} highlightTimeIfBreaking={true} />
-	{/each}
-</div>
+<SectionFront title="Investigations" items={data.investigativeItems} />

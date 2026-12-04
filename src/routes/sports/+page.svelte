@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Story from '../../components/Story.svelte';
-	import StoryColumn from '../../components/StoryColumn.svelte';
-	import type { ActionData, PageData } from './$types';
+	import HeadlineList from '../../components/HeadlineList.svelte';
+	import SectionFront from '../../components/SectionFront.svelte';
+	import type { PageData } from './$types';
 
 	interface Props {
 		data: PageData;
@@ -13,11 +13,21 @@
 	let howToWatchItems = $derived.by(() => data.sportsItems.filter((item) => item.description.toLowerCase().includes('how to watch')));
 </script>
 
-<h1>Sports</h1>
+{#snippet howToWatch()}
+	<h3 class="aside-title">How to watch</h3>
+	<HeadlineList items={howToWatchItems.slice(0, 4)} />
+{/snippet}
 
-<div class="stories">
-	<StoryColumn items={howToWatchItems.slice(0, 4)} gridRow={0} align="left" title="How to watch:" includeExpand={false} />
-	{#each sportsItems as item}
-		<Story {item} highlightTimeIfBreaking={true} />
-	{/each}
-</div>
+<SectionFront title="Sports" items={sportsItems} aside={howToWatchItems.length > 0 ? howToWatch : undefined} />
+
+<style>
+	.aside-title {
+		margin: 0 0 10px;
+		font-family: var(--font-ui);
+		font-size: var(--size-section-label);
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+</style>
