@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Header from './Header.svelte';
+	import Masthead from '../components/Masthead.svelte';
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
@@ -30,7 +30,7 @@
 </script>
 
 <div class="app">
-	<Header />
+	<Masthead />
 	<main>
 		{#if showLoading}
 			<Loader />
@@ -53,10 +53,9 @@
 		flex: 1;
 		display: flex;
 		flex-direction: column;
-		padding: 1rem;
-		padding-top: calc(64px + 1rem);
+		padding: 1rem var(--gutter);
 		width: 100%;
-		max-width: 75rem;
+		max-width: var(--page-max);
 		margin: 0 auto;
 		box-sizing: border-box;
 	}

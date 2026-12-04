@@ -4,7 +4,22 @@
 @import '@fontsource/fira-mono';
 
 :root {
-	--font-body: 'Georgia', serif;
+	--color-accent: #001f3f;
+	--color-rule: #dcdcdc;
+	--color-itn-bg: color-mix(in srgb, var(--color-accent) 8%, #fff);
+	--font-headline: 'Times New Roman', Times, serif;
+	--font-body: Georgia, serif;
+	--font-ui: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--headline-weight: 700;
+	--headline-line-height: 1.16;
+	--size-tier-headline: 18px;
+	--size-headline-only: 15px;
+	--size-rail: 14px;
+	--size-dek: 14px;
+	--size-wordmark: 32px;
+	--size-section-label: 13px;
+	--gutter: 20px;
+	--page-max: 1200px;
 	--font-mono: 'Fira Mono', monospace;
 	--color-bg-0: #f9f9f9;
 	--color-bg-1: #ffffff;
@@ -15,7 +30,7 @@
 	--color-theme-4: #F06543; /* Salmon accent */
 	--color-theme-5: #003366; /* Salmon accent */
 	--color-theme-6: #5CADFF; /* Salmon accent */
-  --color-breaking: #d62839;
+	--color-breaking: #d62839;
 	--color-text: rgba(0, 0, 0, 0.85);
 	--column-width: 42rem;
 	--column-margin-top: 4rem;
@@ -28,15 +43,7 @@
 body {
 	min-height: 100vh;
 	margin: 0;
-	background-attachment: fixed;
-	background-color: var(--color-bg-1);
-	background-size: 100vw 100vh;
-	background-image: radial-gradient(
-		50% 50% at 50% 50%,
-		rgba(255, 255, 255, 0.85) 0%,
-		rgba(255, 255, 255, 0) 100%
-	),
-	linear-gradient(180deg, var(--color-bg-0) 0%, var(--color-bg-1) 15%, var(--color-bg-2) 50%);
+	background: #fff;
 }
 
 h1,
@@ -44,7 +51,10 @@ h2,
 h3,
 h4 {
 	color: var(--color-text);
-	font-family: var(--font-body);
+	font-family: var(--font-headline);
+	font-weight: var(--headline-weight);
+	line-height: var(--headline-line-height);
+	margin: 0;
 }
 
 
@@ -97,21 +107,6 @@ a:hover {
 	text-decoration: underline;
 }
 
-h1 {
-	font-size: 2rem;
-	text-align: center;
-	border-bottom: 2px solid var(--color-theme-1);
-	padding-bottom: 0.5rem;
-	margin-bottom: 1rem;
-}
-
-h2 {
-	font-size: 1.5rem;
-	border-left: 4px solid var(--color-theme-1);
-	padding-left: 0.5rem;
-	margin-bottom: 0.5rem;
-}
-
 pre {
 	font-size: 16px;
 	font-family: var(--font-mono);
@@ -158,12 +153,6 @@ button:focus:not(:focus-visible) {
 	outline: none;
 }
 
-@media (min-width: 720px) {
-	h1 {
-		font-size: 2.4rem;
-	}
-}
-
 .visually-hidden {
 	border: 0;
 	clip: rect(0 0 0 0);
@@ -176,31 +165,19 @@ button:focus:not(:focus-visible) {
 	white-space: nowrap;
 }
 
+/* Section label: small uppercase headline-font label in the accent colour */
 .section-divider {
-  margin-top: 0.5em;
-}
-.stories {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(3, minmax(300px, 1fr)); /* Flexible column sizes */
-  grid-auto-rows: minmax(150px, auto); /* Ensure rows have a consistent minimum height */
-  grid-auto-flow: dense; /* Allows grid items to fill empty spaces */
-}
-.stories-mobile {
-  display: grid;
-  gap: 0px;
-  grid-template-columns: repeat(1, minmax(100px, 1fr)); /* Flexible column sizes */
-  grid-auto-rows: minmax(50px, auto); /* Ensure rows have a consistent minimum height */
-  grid-auto-flow: dense; /* Allows grid items to fill empty spaces */
+	margin: 0.5em 0;
+	font-family: var(--font-headline);
+	font-size: var(--size-section-label);
+	font-weight: var(--headline-weight);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-accent);
 }
 
-
-@media (max-width: 768px) {
-  .stories {
-    grid-template-columns: repeat(1, minmax(100px, 1fr)); /* Flexible column sizes */
-    gap: 0px;
-  }
-  :root {
-    --story-grow-factor: 1;
-  }
+@media (max-width: 700px) {
+	:root {
+		--story-grow-factor: 1;
+	}
 }

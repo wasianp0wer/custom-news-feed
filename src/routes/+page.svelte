@@ -6,7 +6,6 @@
 	import { layoutConfig } from '../config/layout-config';
 	import type { LayoutConfig } from '../util/config';
 	import type { ActionData, PageData } from './$types';
-	import Header from './Header.svelte';
 	import { get } from 'svelte/store';
 	import type { RssItem, RssPage } from '../util/rss-parser';
 	import { StoryUtil } from '../util/story.util';
